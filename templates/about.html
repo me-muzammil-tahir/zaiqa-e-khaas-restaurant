@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Zaiqa-e-Khaas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <span class="logo-main">Zaiqa-e-Khaas</span>
+      <span class="logo-sub">Authentic Pakistani Cuisine</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/menu">Menu</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <a href="/cart" class="cart-btn">
+        🛒 Cart <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/">Home</a><a href="/menu">Menu</a>
+  <a href="/about">About</a><a href="/contact">Contact</a>
+  <a href="/cart">🛒 Cart</a>
+</div>
+
+<!-- ── Page Hero ── -->
+<div class="page-hero" style="padding-top: calc(var(--nav-height) + 3rem);">
+  <div class="container">
+    <div class="section-label fade-in">Hamari Kahani</div>
+    <h1 class="section-title fade-in delay-1" style="font-size: clamp(2.5rem, 5vw, 4rem);">
+      About <span class="accent-text italic-text">Zaiqa-e-Khaas</span>
+    </h1>
+    <p class="section-subtitle fade-in delay-2" style="margin: 1rem auto 0;">
+      Ek chhote se kitchen se shuru hua safar aaj Pakistan ki pehchaan ban gaya.
+    </p>
+  </div>
+</div>
+
+<!-- ── Our Story ── -->
+<section class="section">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Image -->
+      <div class="about-image fade-left">
+        <img
+          src="{{ url_for('static', filename='images/about-chef.jpg') }}"
+          alt="Our Head Chef"
+          onerror="this.src=''; this.parentElement.innerHTML='<div style=\'width:100%;height:500px;background:var(--bg-secondary);border-radius:var(--radius-lg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-muted);\'><span style=\'font-size:5rem\'>👨‍🍳</span><p style=\'margin-top:1rem\'>Chef Image Coming Soon</p></div>'"
+        />
+        <div class="about-image-badge">
+          <div class="num">18+</div>
+          <div class="label">Years of<br>Excellence</div>
+        </div>
+      </div>
+
+      <!-- Story Text -->
+      <div class="fade-right">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Kuch Khaas Baat Hai<br><span class="accent-text italic-text">Hamare Zaiqe Mein</span></h2>
+        <div class="divider"></div>
+
+        <p style="color: var(--text-secondary); line-height: 1.9; margin-bottom: 1.5rem;">
+          Saal 2005 mein, Peshawar ke ek chhote se mohalle mein, Ustad Bashir Ahmed ne ek chulha
+          jalaya — sirf ek sapne ke sath: ke ek din poora Peshawar unke haath ka khana khayega.
+          Unki dadi amma ke recipes, jo peedhiyon se chali aa rahi theen, unhe apni nani se milei theen.
+        </p>
+
+        <p style="color: var(--text-secondary); line-height: 1.9; margin-bottom: 1.5rem;">
+          Pehle din sirf 10 customers aaye. Lekin jo ek baar aa gaya, woh phir aaya — aur apne saath
+          doosron ko laya. Masalon ki khushbu, garam naan ka crunch, aur dum biryani ki steam ne
+          mohalle ko deewana kar diya.
+        </p>
+
+        <p style="color: var(--text-secondary); line-height: 1.9; margin-bottom: 2rem;">
+          Aaj, 18 saal baad, Zaiqa-e-Khaas sirf ek restaurant nahi — ye ek yaadon ka silsila hai.
+          Hazaron families yahan apni khushiyan share kar chuki hain. Hamare bawarchi wahi mohabbat
+          aur mehnat se khana tayyar karte hain jab Ustad Bashir ji karte the.
+        </p>
+
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+          <a href="/menu" class="btn btn-primary">🍽️ Explore Our Menu</a>
+          <a href="/contact" class="btn btn-outline">📞 Get In Touch</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Mission & Vision ── -->
+<section class="section" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-header text-center fade-in">
+      <div class="section-label">Our Values</div>
+      <h2 class="section-title">Mission & <span class="accent-text italic-text">Vision</span></h2>
+      <div class="divider" style="margin: 1.5rem auto;"></div>
+    </div>
+
+    <div class="mission-grid">
+      <div class="mission-card fade-in delay-1">
+        <div class="mission-icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>
+          Har customer ko ghar jaisi feeling dena — jahan khana sirf pet nahi bharta,
+          balki rooh ko sukoon deta hai. Quality aur taste mein kabhi compromise nahi.
+        </p>
+      </div>
+      <div class="mission-card fade-in delay-2">
+        <div class="mission-icon">🔭</div>
+        <h3>Our Vision</h3>
+        <p>
+          Pakistan ke authentic swad ko global stage par pohanchana. Har aangan mein
+          Zaiqa-e-Khaas ka naam ho — ye hamara khwaab aur manzil hai.
+        </p>
+      </div>
+      <div class="mission-card fade-in delay-3">
+        <div class="mission-icon">💎</div>
+        <h3>Quality Promise</h3>
+        <p>
+          Roz subah taza ingredients, traditional recipes, aur clean kitchen.
+          Agar khana dil se tayyar na ho, toh woh Zaiqa-e-Khaas ka khana nahi.
+        </p>
+      </div>
+      <div class="mission-card fade-in delay-4">
+        <div class="mission-icon">🤝</div>
+        <h3>Community</h3>
+        <p>
+          Hamare staff ko family ki tarah treat kiya jata hai. Locally sourced
+          ingredients, local chefs, aur local love — yahi hamari pehchaan hai.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Team Section ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header text-center fade-in">
+      <div class="section-label">Our Team</div>
+      <h2 class="section-title">Hamare <span class="accent-text italic-text">Ustad Log</span></h2>
+      <div class="divider" style="margin: 1.5rem auto;"></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;">
+
+      {% for member in [
+        {'name': 'Ustad Zeeshan Alam', 'role': 'Head Chef & Founder', 'emoji': '👨‍🍳', 'exp': '25+ Years'},
+        {'name': 'Chef Hina Bibi', 'role': 'Dessert Specialist', 'emoji': '👩‍🍳', 'exp': '15+ Years'},
+        {'name': 'Chef Shakeel Ahmed', 'role': 'BBQ & Grill Master', 'emoji': '🧑‍🍳', 'exp': '12+ Years'},
+        {'name': 'Chef Nabi Rehman', 'role': 'Biryani Expert', 'emoji': '🧑‍🍳', 'exp': '10+ Years'}
+      ] %}
+      <div class="mission-card fade-in delay-{{ loop.index }}" style="text-align: center;">
+        <div style="font-size: 3.5rem; margin-bottom: 1rem;">{{ member.emoji }}</div>
+        <h3 style="font-size: 1.1rem;">{{ member.name }}</h3>
+        <p style="color: var(--accent); font-weight: 600; font-size: 0.85rem; margin: 0.3rem 0;">{{ member.role }}</p>
+        <p style="font-size: 0.82rem;">Experience: {{ member.exp }}</p>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">Zaiqa-e-Khaas</div>
+        <p>Lahore ki rooh, hamare khane mein.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">📘</a>
+          <a class="social-btn" href="#">📷</a>
+          <a class="social-btn" href="#">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul><li><a href="/">Home</a></li><li><a href="/menu">Menu</a></li>
+        <li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul><li><a href="/menu">Main Course</a></li><li><a href="/menu">Starters</a></li>
+        <li><a href="/menu">Desserts</a></li><li><a href="/menu">Drinks</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul><li><a href="#">📍 Hyatabad, Peshawar</a></li>
+        <li><a href="#">📞 0316-1952191</a></li>
+        <li><a href="#">⏰ 12pm – 12am Daily</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Zaiqa-e-Khaas. All rights reserved.</span>
+      <span>Made with ❤️ in Peshawar</span>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<elevenlabs-convai agent-id="agent_9301kmpzjnsgexwtwvh0z6kc0ch8"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Zaiqa-e-Khaas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <style>
+    /* ── Admin-specific extras ─────────────────────── */
+    .admin-page { padding-top: var(--nav-height); }
+
+    .product-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--bg-secondary);
+    }
+
+    .product-img-placeholder {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .action-btns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .order-items-list {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      max-width: 200px;
+      line-height: 1.5;
+    }
+
+    .tab-mobile-nav {
+      display: none;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    @media (max-width: 1024px) {
+      .tab-mobile-nav { display: flex; }
+    }
+
+    .tab-mobile-btn {
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-mobile-btn:hover,
+    .tab-mobile-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Flash Messages ── -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container" id="flashContainer">
+      {% for category, message in messages %}
+        <div class="flash-msg {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- ── Admin Navbar ── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/admin" class="nav-logo">
+      <span class="logo-main">Zaiqa-e-Khaas</span>
+      <span class="logo-sub">Admin Dashboard</span>
+    </a>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <a href="/" class="btn btn-outline btn-sm" target="_blank">🌐 View Site</a>
+      <a href="/logout" class="btn btn-danger btn-sm">🚪 Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-page">
+
+  <!-- Mobile Tab Nav -->
+  <div class="tab-mobile-nav">
+    <button class="tab-mobile-btn active" onclick="switchTab('tabOverview', this)">📊 Overview</button>
+    <button class="tab-mobile-btn" onclick="switchTab('tabProducts', this)">🍽️ Products</button>
+    <button class="tab-mobile-btn" onclick="switchTab('tabAddProduct', this)">➕ Add Product</button>
+    <button class="tab-mobile-btn" onclick="switchTab('tabOrders', this)">📦 Orders</button>
+  </div>
+
+  <div class="admin-layout">
+
+    <!-- ── Sidebar ── -->
+    <aside class="admin-sidebar">
+      <h3>Dashboard</h3>
+      <div class="sidebar-link active" data-tab="tabOverview" onclick="switchTab('tabOverview', this)">
+        📊 Overview
+      </div>
+
+      <h3>Menu Management</h3>
+      <div class="sidebar-link" data-tab="tabProducts" onclick="switchTab('tabProducts', this)">
+        🍽️ All Products
+      </div>
+      <div class="sidebar-link" data-tab="tabAddProduct" onclick="switchTab('tabAddProduct', this)">
+        ➕ Add New Product
+      </div>
+
+      <h3>Orders</h3>
+      <div class="sidebar-link" data-tab="tabOrders" onclick="switchTab('tabOrders', this)">
+        📦 All Orders
+        {% if orders %}
+        <span style="margin-left: auto; background: var(--accent); color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 50px;">{{ orders|length }}</span>
+        {% endif %}
+      </div>
+
+      <h3>Quick Stats</h3>
+      <div style="background: var(--bg-secondary); border-radius: var(--radius-sm); padding: 1rem; font-size: 0.82rem; color: var(--text-muted);">
+        <div style="margin-bottom: 0.5rem;">📦 Total Orders: <strong style="color: var(--text-primary);">{{ total_orders }}</strong></div>
+        <div style="margin-bottom: 0.5rem;">🛍️ Items Sold: <strong style="color: var(--text-primary);">{{ total_sold }}</strong></div>
+        <div>💰 Revenue: <strong style="color: var(--accent);">Rs. {{ total_revenue|int }}</strong></div>
+      </div>
+    </aside>
+
+    <!-- ── Main Content ── -->
+    <main class="admin-main">
+
+      <!-- ══ TAB 1: Overview ══ -->
+      <div id="tabOverview" class="admin-tab">
+        <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Dashboard Overview</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Aaj ka haal — Zaiqa-e-Khaas ka complete summary.</p>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="icon">📦</div>
+            <div class="value">{{ total_orders }}</div>
+            <div class="label">Total Orders</div>
+          </div>
+          <div class="stat-card">
+            <div class="icon">🛍️</div>
+            <div class="value">{{ total_sold }}</div>
+            <div class="label">Items Sold</div>
+          </div>
+          <div class="stat-card">
+            <div class="icon">💰</div>
+            <div class="value">Rs. {{ total_revenue|int }}</div>
+            <div class="label">Total Revenue</div>
+          </div>
+        </div>
+
+        <!-- Recent Orders Preview -->
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <h2>Recent Orders</h2>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('tabOrders', null)">View All →</button>
+          </div>
+
+          {% if orders %}
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in orders[:5] %}
+              <tr>
+                <td><strong>#{{ order['id'] }}</strong></td>
+                <td>{{ order['customer_name'] }}</td>
+                <td style="color: var(--accent); font-weight: 600;">Rs. {{ order['total_amount']|int }}</td>
+                <td>
+                  <span class="status-badge status-{{ order['status']|lower }}" id="order-status-{{ order['id'] }}">
+                    {{ order['status'] }}
+                  </span>
+                </td>
+                <td style="color: var(--text-muted); font-size: 0.82rem;">{{ order['created_at'][:16] }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <div class="text-center" style="padding: 2rem; color: var(--text-muted);">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📦</div>
+            <p>Abhi tak koi order nahi aaya.</p>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Products Summary -->
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <h2>Products ({{ products|length }})</h2>
+            <button class="btn btn-primary btn-sm" onclick="switchTab('tabAddProduct', null)">➕ Add New</button>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+            {% for p in products[:6] %}
+            <div style="background: var(--bg-secondary); border-radius: var(--radius-sm); padding: 1rem; border: 1px solid var(--border);">
+              <div style="font-weight: 600; font-size: 0.9rem; color: var(--text-primary); margin-bottom: 0.25rem;">{{ p['name'] }}</div>
+              <div style="color: var(--accent); font-size: 0.85rem; font-weight: 600;">Rs. {{ p['price']|int }}</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">{{ p['category'] }}</div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ TAB 2: All Products ══ -->
+      <div id="tabProducts" class="admin-tab" style="display:none;">
+        <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">All Products</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Menu mein mojood tamam dishes.</p>
+
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <h2>Products ({{ products|length }})</h2>
+            <button class="btn btn-primary btn-sm" onclick="switchTab('tabAddProduct', null)">➕ Add Product</button>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in products %}
+              <tr>
+                <td>
+                  {% if p['image'] %}
+                  <img
+                    src="{{ url_for('static', filename='images/' + p['image']) }}"
+                    alt="{{ p['name'] }}"
+                    class="product-thumb"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="product-img-placeholder" style="display:none;">🍽️</div>
+                  {% else %}
+                  <div class="product-img-placeholder">🍽️</div>
+                  {% endif %}
+                </td>
+                <td>
+                  <strong>{{ p['name'] }}</strong>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.2rem;max-width:160px;">{{ p['description'][:50] }}{% if p['description']|length > 50 %}...{% endif %}</div>
+                </td>
+                <td><span style="font-size:0.8rem;background:var(--accent-glow);color:var(--accent);padding:0.2rem 0.6rem;border-radius:50px;font-weight:600;">{{ p['category'] }}</span></td>
+                <td style="color:var(--accent);font-weight:700;">Rs. {{ p['price']|int }}</td>
+                <td>
+                  {% if p['available'] %}
+                  <span class="status-badge status-delivered">Available</span>
+                  {% else %}
+                  <span class="status-badge status-cancelled">Unavailable</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <div class="action-btns">
+                    <button
+                      class="btn btn-outline btn-sm"
+                      onclick="openEditModal({{ p['id'] }}, '{{ p['name']|e }}', {{ p['price'] }}, '{{ p['description']|e }}', '{{ p['image']|e }}', '{{ p['category']|e }}')"
+                    >✏️ Edit</button>
+                    <form action="/admin/delete_product/{{ p['id'] }}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete {{ p['name'] }}?')">
+                      <button type="submit" class="btn btn-danger btn-sm">🗑️ Delete</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══ TAB 3: Add Product ══ -->
+      <div id="tabAddProduct" class="admin-tab" style="display:none;">
+        <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Add New Product</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Naya dish menu mein add karein.</p>
+
+        <div class="admin-section" style="max-width: 680px;">
+          <h2 style="margin-bottom: 1.5rem;">Product Details</h2>
+
+          <form action="/admin/add_product" method="POST">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Product Name *</label>
+                <input type="text" name="name" class="form-control" placeholder="e.g. Chicken Biryani" required />
+              </div>
+              <div class="form-group">
+                <label>Price (Rs.) *</label>
+                <input type="number" name="price" class="form-control" placeholder="e.g. 450" min="1" step="0.01" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Category *</label>
+              <select name="category" class="form-control" required>
+                <option value="Main Course">🥘 Main Course</option>
+                <option value="Starter">🥗 Starter</option>
+                <option value="Bread">🫓 Bread</option>
+                <option value="Dessert">🍮 Dessert</option>
+                <option value="Drinks">🥤 Drinks</option>
+                <option value="Special">⭐ Special</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Description (Roman Urdu)</label>
+              <textarea name="description" class="form-control" rows="3"
+                placeholder="e.g. Makhsoos masalon se banai gayi dum biryani, jo dil ko khush kar de."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Image Filename</label>
+              <input type="text" name="image" class="form-control"
+                placeholder="e.g. biryani.jpg (file static/images/ mein honi chahiye)" />
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.4rem;">
+                💡 Image file ko <code>static/images/</code> folder mein rakhen, phir yahan sirf filename likhein.
+              </p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">✅ Add Product</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ══ TAB 4: All Orders ══ -->
+      <div id="tabOrders" class="admin-tab" style="display:none;">
+        <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">All Orders</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Customers ke tamam orders yahan dekhein aur manage karein.</p>
+
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <h2>Orders ({{ orders|length }})</h2>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">
+              Total Revenue: <strong style="color: var(--accent);">Rs. {{ total_revenue|int }}</strong>
+            </div>
+          </div>
+
+          {% if orders %}
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Customer</th>
+                <th>Contact</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in orders %}
+              {% set items_list = order['items']|fromjson %}
+              <tr>
+                <td><strong>#{{ order['id'] }}</strong></td>
+                <td>
+                  <strong>{{ order['customer_name'] }}</strong>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.2rem;">{{ order['customer_address'][:40] }}...</div>
+                </td>
+                <td style="font-size:0.82rem;">
+                  📧 {{ order['customer_email'] }}<br>
+                  📞 {{ order['customer_phone'] }}
+                </td>
+                <td>
+                  <div class="order-items-list">
+                    {% for item in items_list %}
+                    {{ item['name'] }} × {{ item['quantity'] }}<br>
+                    {% endfor %}
+                  </div>
+                </td>
+                <td style="color:var(--accent);font-weight:700;font-size:1rem;">
+                  Rs. {{ order['total_amount']|int }}
+                </td>
+                <td>
+                  <span class="status-badge status-{{ order['status']|lower }}" id="order-status-{{ order['id'] }}">
+                    {{ order['status'] }}
+                  </span>
+                </td>
+                <td style="color:var(--text-muted);font-size:0.8rem;">{{ order['created_at'][:16] }}</td>
+                <td>
+                  <select
+                    class="form-control"
+                    style="padding: 0.3rem 0.5rem; font-size: 0.8rem; min-width: 110px;"
+                    onchange="updateOrderStatus({{ order['id'] }}, this)"
+                  >
+                    <option value="Pending"   {% if order['status'] == 'Pending' %}selected{% endif %}>Pending</option>
+                    <option value="Confirmed" {% if order['status'] == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                    <option value="Delivered" {% if order['status'] == 'Delivered' %}selected{% endif %}>Delivered</option>
+                    <option value="Cancelled" {% if order['status'] == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                  </select>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+
+          {% else %}
+          <div class="text-center" style="padding: 3rem; color: var(--text-muted);">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📦</div>
+            <h3 style="color: var(--text-secondary);">Koi order nahi mila</h3>
+            <p style="margin-top: 0.5rem;">Jab customers order karein ge, yahan nazar aayega.</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ── Edit Product Modal ── -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>✏️ Edit Product</h2>
+      <button class="modal-close" onclick="closeModal('editModal')">✕</button>
+    </div>
+
+    <form action="" method="POST" id="editProductForm">
+      <input type="hidden" name="id" id="edit_id" />
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Product Name *</label>
+          <input type="text" name="name" id="edit_name" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>Price (Rs.) *</label>
+          <input type="number" name="price" id="edit_price" class="form-control" min="1" step="0.01" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select name="category" id="edit_category" class="form-control">
+          <option value="Main Course">🥘 Main Course</option>
+          <option value="Starter">🥗 Starter</option>
+          <option value="Bread">🫓 Bread</option>
+          <option value="Dessert">🍮 Dessert</option>
+          <option value="Drinks">🥤 Drinks</option>
+          <option value="Special">⭐ Special</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" id="edit_description" class="form-control" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Image Filename</label>
+        <input type="text" name="image" id="edit_image" class="form-control" placeholder="e.g. biryani.jpg" />
+      </div>
+
+      <div class="form-group" style="display:flex;align-items:center;gap:0.75rem;">
+        <input type="checkbox" name="available" id="edit_available" value="1" checked style="width:18px;height:18px;accent-color:var(--accent);" />
+        <label for="edit_available" style="margin:0;cursor:pointer;">Available in menu</label>
+      </div>
+
+      <div style="display:flex;gap:1rem;margin-top:0.5rem;">
+        <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('editModal')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script>
+  // ── Tab switching for admin panel ───────────────────────
+  function switchTab(tabId, btn) {
+    // Hide all tabs
+    document.querySelectorAll('.admin-tab').forEach(function(t) {
+      t.style.display = 'none';
+    });
+
+    // Show selected tab
+    var tab = document.getElementById(tabId);
+    if (tab) {
+      tab.style.display = 'block';
+      tab.style.animation = 'fadeUp 0.3s ease forwards';
+    }
+
+    // Update sidebar active state
+    document.querySelectorAll('.sidebar-link').forEach(function(l) {
+      l.classList.remove('active');
+    });
+
+    // Update mobile button active state
+    document.querySelectorAll('.tab-mobile-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+
+    // Set clicked button as active
+    if (btn) {
+      btn.classList.add('active');
+    }
+
+    // Find and activate sidebar link
+    var sidebarLink = document.querySelector('.sidebar-link[data-tab="' + tabId + '"]');
+    if (sidebarLink) {
+      sidebarLink.classList.add('active');
+    }
+  }
+
+  // ── fromjson filter for Jinja2 ──────────────────────────
+  // (This is a Jinja2 filter in Flask — see app.py)
+</script>
+<elevenlabs-convai agent-id="agent_9301kmpzjnsgexwtwvh0z6kc0ch8"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body>
+</html>

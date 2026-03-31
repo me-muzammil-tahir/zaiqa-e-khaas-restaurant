@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Zaiqa-e-Khaas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <span class="logo-main">Zaiqa-e-Khaas</span>
+      <span class="logo-sub">Authentic Pakistani Cuisine</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/menu">Menu</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <a href="/cart" class="cart-btn">
+        🛒 Cart <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/">Home</a><a href="/menu">Menu</a>
+  <a href="/about">About</a><a href="/contact">Contact</a>
+  <a href="/cart">🛒 Cart</a>
+</div>
+
+<!-- ── Page Hero ── -->
+<div class="page-hero" style="padding-top: calc(var(--nav-height) + 3rem);">
+  <div class="container">
+    <div class="section-label fade-in">Baat Karein</div>
+    <h1 class="section-title fade-in delay-1" style="font-size: clamp(2.5rem, 5vw, 4rem);">
+      Contact <span class="accent-text italic-text">Us</span>
+    </h1>
+    <p class="section-subtitle fade-in delay-2" style="margin: 1rem auto 0;">
+      Koi sawaal? Koi feedback? Hum sunne ke liye hamesha haazir hain.
+    </p>
+  </div>
+</div>
+
+<!-- ── Contact Content ── -->
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Contact Info -->
+      <div class="fade-left">
+        <div class="contact-info-card">
+          <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Hamare Baare Mein</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">
+            Feedback, suggestions, ya koi bhi baat, hum hamesha available hain.
+          </p>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div class="contact-info-text">
+              <h4>Address</h4>
+              <p>Shop 5, Hyatabad, Peshawar, KPK</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div class="contact-info-text">
+              <h4>Phone</h4>
+              <p>0316-1952191 (Orders)<br>0307-9053438 (Support)</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📧</div>
+            <div class="contact-info-text">
+              <h4>Email</h4>
+              <p>muzammiltahirkhan@gmail.com<br>orders@zaiqa.pk</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">⏰</div>
+            <div class="contact-info-text">
+              <h4>Opening Hours</h4>
+              <p>Roz 12:00 PM – 12:00 AM<br>Weekends tak bhi khule!</p>
+            </div>
+          </div>
+
+          <!-- Map embed placeholder -->
+          <div style="margin-top: 1.5rem; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border);">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.4479732571535!2d71.4317171!3d33.9553236!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38d91b1e7cb4174f%3A0x2786f925af6421d9!2sHayatabad%20Food%20Street%2C%20Phase%206!5e0!3m2!1sen!2s!4v1774784193938!5m2!1sen!2s"
+    width="100%" 
+    height="180"
+    style="border:0;"
+    allowfullscreen=""
+    loading="lazy">
+  </iframe>
+</div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="fade-right">
+        <div class="form-card">
+          <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Message Karein</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">
+            24 ghanton mein jawab guarantee hai.
+          </p>
+
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Aapka Naam *</label>
+                <input type="text" id="contactName" name="name" class="form-control" placeholder="e.g. Ahmed Ali" required />
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address *</label>
+                <input type="email" id="contactEmail" name="email" class="form-control" placeholder="aapka@email.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactPhone">Phone Number</label>
+              <input type="tel" id="contactPhone" name="phone" class="form-control" placeholder="0300-1234567" />
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+              <select id="contactSubject" name="subject" class="form-control">
+                <option value="">-- Select Topic --</option>
+                <option value="order">Order Related</option>
+                <option value="feedback">Feedback / Review</option>
+                <option value="complaint">Complaint</option>
+                <option value="catering">Catering Inquiry</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Aapka Message *</label>
+              <textarea id="contactMessage" name="message" class="form-control" placeholder="Apni baat yahan likhein..." rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+              📨 Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ Section ── -->
+<section class="section" style="background: var(--bg-secondary);">
+  <div class="container-sm">
+    <div class="section-header text-center fade-in">
+      <div class="section-label">FAQs</div>
+      <h2 class="section-title">Aksar Pooche Jane<br><span class="accent-text italic-text">Wale Sawal</span></h2>
+      <div class="divider" style="margin: 1.5rem auto;"></div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      {% for q, a in [
+        ('Delivery kitni der mein aati hai?', 'Hum 30-45 minute mein delivery karte hain, depending on distance. Rush hours mein thoda zyada waqt lag sakta hai.'),
+        ('Minimum order kitna hai?', 'Minimum order Rs. 300 hai delivery ke liye. Dine-in ka koi minimum nahi.'),
+        ('Kya aap catering bhi karte hain?', 'Bilkul! Events, daawatons, aur corporate lunches ke liye humse contact karein. Packages available hain.'),
+        ('Payment kaise karein?', 'Cash on delivery, EasyPaisa, JazzCash, aur bank transfer — sab accept hota hai.'),
+        ('Khana halal hai?', 'Ji haan! 100% halal ingredients use hoti hain. Hamare suppliers certified hain.')
+      ] %}
+      <div class="mission-card fade-in" style="padding: 1.5rem;">
+        <h3 style="font-size: 1rem; margin-bottom: 0.5rem; color: var(--accent);">❓ {{ q }}</h3>
+        <p style="font-size: 0.88rem;">{{ a }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">Zaiqa-e-Khaas</div>
+        <p>Peshawar ki rooh, hamare khane mein.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">📘</a>
+          <a class="social-btn" href="#">📷</a>
+          <a class="social-btn" href="#">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul><li><a href="/">Home</a></li><li><a href="/menu">Menu</a></li>
+        <li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul><li><a href="/menu">Main Course</a></li><li><a href="/menu">Starters</a></li>
+        <li><a href="/menu">Desserts</a></li><li><a href="/menu">Drinks</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul><li><a href="#">📍 Hyatabad, Peshawar</a></li>
+        <li><a href="#">📞 0316-1952191</a></li>
+        <li><a href="#">⏰ 12pm – 12am Daily</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Zaiqa-e-Khaas. All rights reserved.</span>
+      <span>Made with ❤️ in Peshawar</span>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<elevenlabs-convai agent-id="agent_9301kmpzjnsgexwtwvh0z6kc0ch8"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body>
+</html>

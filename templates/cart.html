@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart — Zaiqa-e-Khaas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ── Flash Messages ── -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container" id="flashContainer">
+      {% for category, message in messages %}
+        <div class="flash-msg {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- ── Navbar ── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <span class="logo-main">Zaiqa-e-Khaas</span>
+      <span class="logo-sub">Authentic Pakistani Cuisine</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/menu">Menu</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <a href="/cart" class="cart-btn">
+        🛒 Cart <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/">Home</a><a href="/menu">Menu</a>
+  <a href="/about">About</a><a href="/contact">Contact</a>
+  <a href="/cart">🛒 Cart</a>
+</div>
+
+<!-- ── Page Hero ── -->
+<div class="page-hero" style="padding-top: calc(var(--nav-height) + 3rem);">
+  <div class="container">
+    <div class="section-label fade-in">Order Karein</div>
+    <h1 class="section-title fade-in delay-1" style="font-size: clamp(2rem, 4vw, 3.5rem);">
+      Aapka <span class="accent-text italic-text">Cart 🛒</span>
+    </h1>
+  </div>
+</div>
+
+<!-- ── Cart Content ── -->
+<section class="section">
+  <div class="container">
+
+    {% if cart_items %}
+    <!-- Has items -->
+    <div class="cart-layout" id="checkoutSection">
+
+      <!-- Left: Cart Items -->
+      <div class="cart-items-section">
+        <h2 class="fade-in">Cart Items ({{ cart_items|length }})</h2>
+
+        {% for item in cart_items %}
+        <div
+          class="cart-item fade-in delay-{{ loop.index % 5 }}"
+          id="cart-item-{{ item.id }}"
+          data-price="{{ item.price }}"
+          data-qty="{{ item.quantity }}"
+        >
+          <!-- Item Image -->
+          <img
+            src="{{ url_for('static', filename='images/' + (item.image or 'placeholder.jpg')) }}"
+            alt="{{ item.name }}"
+            class="cart-item-img food-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+          />
+          <div style="width:80px;height:80px;border-radius:8px;background:var(--bg-secondary);display:none;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;">🍽️</div>
+
+          <!-- Item Details -->
+          <div class="cart-item-info">
+            <div class="cart-item-name">{{ item.name }}</div>
+            <div class="cart-item-price">Rs. {{ item.price|int }} × {{ item.quantity }}</div>
+            <div class="cart-item-qty">Qty: {{ item.quantity }} pcs</div>
+          </div>
+
+          <!-- Item Total -->
+          <div class="cart-item-total">
+            Rs. {{ (item.price * item.quantity)|int }}
+          </div>
+
+          <!-- Remove Button -->
+          <button
+            class="remove-btn"
+            onclick="removeFromCart({{ item.id }})"
+            title="Remove item"
+          >✕</button>
+        </div>
+        {% endfor %}
+
+        <!-- Continue Shopping -->
+        <div class="mt-3 fade-in">
+          <a href="/menu" class="btn btn-outline btn-sm">← Continue Shopping</a>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary + Checkout Form -->
+      <div>
+        <!-- Summary Card -->
+        <div class="order-summary fade-right mb-3">
+          <h3>Order Summary</h3>
+
+          {% for item in cart_items %}
+          <div class="summary-row">
+            <span>{{ item.name }} × {{ item.quantity }}</span>
+            <span>Rs. {{ (item.price * item.quantity)|int }}</span>
+          </div>
+          {% endfor %}
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotalAmount">Rs. {{ total|int }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span>Rs. 100</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span class="price" id="totalAmount">Rs. {{ (total + 100)|int }}</span>
+          </div>
+        </div>
+
+        <!-- Checkout Form -->
+        <div class="form-card fade-right" style="transition-delay: 0.2s;">
+          <h3 style="font-size: 1.4rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
+            🚚 Delivery Details
+          </h3>
+
+          <form action="/place_order" method="POST" id="checkoutForm">
+
+            <div class="form-group">
+              <label for="custName">Full Name *</label>
+              <input type="text" id="custName" name="name" class="form-control"
+                placeholder="Aapka poora naam" required />
+            </div>
+
+            <div class="form-group">
+              <label for="custEmail">Email *</label>
+              <input type="email" id="custEmail" name="email" class="form-control"
+                placeholder="aapka@email.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="custPhone">Phone Number *</label>
+              <input type="tel" id="custPhone" name="phone" class="form-control"
+                placeholder="0300-1234567" required />
+            </div>
+
+            <div class="form-group">
+              <label for="custAddress">Delivery Address *</label>
+              <textarea id="custAddress" name="address" class="form-control"
+                placeholder="Apna poora address likhein (ghar number, mohalla, city...)"
+                rows="3" required></textarea>
+            </div>
+
+            <div style="background: var(--bg-secondary); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.5rem; border: 1px solid var(--border);">
+              <p style="font-size: 0.83rem; color: var(--text-muted); margin: 0;">
+                💳 <strong>Payment:</strong> Cash on Delivery (COD)<br>
+                ⏰ <strong>Estimated Time:</strong> 30-45 minutes<br>
+                📞 Hamara rider phone karega order se pehle.
+              </p>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" style="font-size: 1rem; padding: 1rem;">
+              ✅ Place Order — Rs. {{ (total + 100)|int }}
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    {% else %}
+    <!-- Empty Cart -->
+    <div class="cart-empty fade-in" id="emptyCartMsg">
+      <div class="empty-icon">🛒</div>
+      <h3>Aapka cart khali hai!</h3>
+      <p style="margin: 0.5rem 0 2rem;">Koi dish pasand karein aur cart mein add karein.</p>
+      <a href="/menu" class="btn btn-primary">🍽️ Menu Dekhein</a>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">Zaiqa-e-Khaas</div>
+        <p>Lahore ki rooh, hamare khane mein.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">📘</a>
+          <a class="social-btn" href="#">📷</a>
+          <a class="social-btn" href="#">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul><li><a href="/">Home</a></li><li><a href="/menu">Menu</a></li>
+        <li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul><li><a href="#">Order Tracking</a></li><li><a href="#">Returns</a></li>
+        <li><a href="/contact">Contact Us</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul><li><a href="#">📍 Gulberg, Lahore</a></li>
+        <li><a href="#">📞 0300-1234567</a></li>
+        <li><a href="#">⏰ 12pm – 12am Daily</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Zaiqa-e-Khaas. All rights reserved.</span>
+      <span>Made with ❤️ in Lahore</span>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<elevenlabs-convai agent-id="agent_9301kmpzjnsgexwtwvh0z6kc0ch8"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body>
+</html>

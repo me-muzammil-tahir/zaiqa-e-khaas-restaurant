@@ -1,0 +1,139 @@
+========================================================
+  ZAIQA-E-KHAAS RESTAURANT WEBSITE - SETUP INSTRUCTIONS
+========================================================
+
+REQUIREMENTS:
+  - Python 3.8 or higher
+  - pip (Python package installer)
+  - VS Code (recommended editor)
+
+========================================================
+STEP 1: INSTALL DEPENDENCIES
+========================================================
+
+Open a terminal (Command Prompt or PowerShell on Windows, Terminal on Mac/Linux)
+and navigate to this project folder, then run:
+
+    pip install -r requirements.txt
+
+This installs Flask (the Python web framework).
+
+========================================================
+STEP 2: IMAGES (IMPORTANT - READ BEFORE RUNNING)
+========================================================
+
+The website expects food images inside:  static/images/
+
+You should place .jpg images with these exact names:
+  - hero-bg.jpg         (hero background - wide landscape)
+  - biryani.jpg         (Chicken Biryani dish)
+  - karahi.jpg          (Chicken Karahi dish)
+  - haleem.jpg          (Haleem dish)
+  - nihari.jpg          (Nihari dish)
+  - seekh-kebab.jpg     (Seekh Kebab dish)
+  - naan.jpg            (Naan bread)
+  - kheer.jpg           (Kheer dessert)
+  - gulab-jamun.jpg     (Gulab Jamun dessert)
+  - lassi.jpg           (Lassi drink)
+  - about-chef.jpg      (A chef image for About page)
+  - logo.png            (Restaurant logo - optional)
+
+If images are missing, the website still works - a styled placeholder will show instead.
+
+TIP: Download free food photos from https://unsplash.com or https://pexels.com
+
+========================================================
+STEP 3: RUN THE WEBSITE
+========================================================
+
+In your terminal (inside the project folder), run:
+
+    python app.py
+
+You will see output like:
+    * Running on http://127.0.0.1:5000
+
+========================================================
+STEP 4: OPEN IN BROWSER
+========================================================
+
+Open your web browser and go to:
+
+    http://127.0.0.1:5000
+
+The website is now live locally!
+
+========================================================
+ADMIN PANEL ACCESS
+========================================================
+
+URL:      http://127.0.0.1:5000/login
+Email:    resturantadmin@gmail.com
+Password: Pak12kha
+
+From the admin panel you can:
+  - View all orders
+  - Add / Edit / Delete menu items
+  - View total sales and profit
+
+========================================================
+DATABASE
+========================================================
+
+The app automatically creates a SQLite database file:
+    restaurant.db
+
+This file is created on first run. Do NOT delete it
+or you will lose all orders and products.
+
+To reset the database (delete all data), simply delete
+restaurant.db and restart the app.
+
+========================================================
+FOLDER STRUCTURE
+========================================================
+
+zaiqa-e-khaas/
+├── app.py                  ← Main Flask backend (run this)
+├── requirements.txt        ← Python dependencies
+├── instructions.txt        ← This file
+├── restaurant.db           ← Auto-created SQLite database
+├── templates/
+│   ├── index.html          ← Home page
+│   ├── menu.html           ← Menu page
+│   ├── about.html          ← About page
+│   ├── contact.html        ← Contact page
+│   ├── cart.html           ← Cart & checkout
+│   ├── admin.html          ← Admin dashboard
+│   └── login.html          ← Admin login
+└── static/
+    ├── css/
+    │   └── style.css       ← All styles (light/dark mode)
+    ├── js/
+    │   └── script.js       ← Cart logic, animations, etc.
+    └── images/
+        └── (add your .jpg images here)
+
+========================================================
+TROUBLESHOOTING
+========================================================
+
+Problem: "ModuleNotFoundError: No module named 'flask'"
+Fix:     Run → pip install -r requirements.txt
+
+Problem: "Address already in use"
+Fix:     Another program is using port 5000.
+         Open app.py and change the last line to:
+         app.run(debug=True, port=5001)
+         Then visit http://127.0.0.1:5001
+
+Problem: Images not showing
+Fix:     Make sure image files are inside static/images/
+         and the filenames match exactly (lowercase, .jpg)
+
+Problem: Database errors
+Fix:     Delete restaurant.db and restart the app.
+
+========================================================
+ENJOY YOUR RESTAURANT WEBSITE!
+========================================================

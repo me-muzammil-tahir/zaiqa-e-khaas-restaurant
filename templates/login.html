@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — Zaiqa-e-Khaas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ── Flash Messages ── -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container" id="flashContainer">
+      {% for category, message in messages %}
+        <div class="flash-msg {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- ── Minimal Navbar ── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <span class="logo-main">Zaiqa-e-Khaas</span>
+      <span class="logo-sub">Admin Portal</span>
+    </a>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <a href="/" class="btn btn-outline btn-sm">← Back to Site</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Login Page ── -->
+<div class="login-page">
+
+  <!-- Background glow -->
+  <div style="position: absolute; top: 20%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 70%); pointer-events: none;"></div>
+
+  <div class="login-card fade-in">
+
+    <!-- Logo -->
+    <div class="logo">
+      <div class="name">Zaiqa-e-Khaas</div>
+      <div class="subtitle">Admin Dashboard</div>
+    </div>
+
+    <h2>Welcome Back 👋</h2>
+    <p class="sub">Admin credentials se login karein</p>
+
+    <!-- Login Form -->
+    <form action="/login" method="POST">
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-control"
+          placeholder="resturantadmin@gmail.com"
+          required
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div style="position: relative;">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="••••••••"
+            required
+            autocomplete="current-password"
+            style="padding-right: 3rem;"
+          />
+          <button
+            type="button"
+            onclick="togglePassword()"
+            style="position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:1.1rem;"
+            title="Show/Hide Password"
+          >👁️</button>
+        </div>
+      </div>
+
+      <div style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.9rem; margin-bottom: 1.5rem;">
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0; line-height: 1.6;">
+          🔐 <strong>Demo Credentials:</strong><br>
+          Email: resturantadmin@gmail.com<br>
+          Password: Pak12kha
+        </p>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100" style="padding: 0.9rem; font-size: 1rem;">
+        🔓 Login to Dashboard
+      </button>
+
+    </form>
+
+    <div style="text-align: center; margin-top: 1.5rem;">
+      <a href="/" style="color: var(--text-muted); font-size: 0.85rem; transition: color 0.2s;">
+        ← Back to Restaurant Website
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script>
+  function togglePassword() {
+    var input = document.getElementById('password');
+    input.type = input.type === 'password' ? 'text' : 'password';
+  }
+</script>
+</body>
+</html>

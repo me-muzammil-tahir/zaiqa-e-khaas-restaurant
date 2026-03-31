@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaiqa-e-Khaas — Authentic Pakistani Cuisine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+<!-- ── Flash Messages ── -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container" id="flashContainer">
+      {% for category, message in messages %}
+        <div class="flash-msg {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- ── Navbar ── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <span class="logo-main">Zaiqa-e-Khaas</span>
+      <span class="logo-sub">Authentic Pakistani Cuisine</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/menu">Menu</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+      <a href="/cart" class="cart-btn">
+        🛒 Cart
+        <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Mobile Menu ── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/">Home</a>
+  <a href="/menu">Menu</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+  <a href="/cart">🛒 Cart</a>
+</div>
+
+<!-- ── HERO SECTION ── -->
+<section class="hero">
+  <!-- Background image with parallax -->
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- Decorative light orbs -->
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <!-- Hero Content -->
+  <div class="hero-content">
+    <div class="hero-badge">⭐ Peshawari's Finest Since 2005</div>
+
+    <h1 class="hero-title">
+      Zaiqa-e
+      <span class="highlight">Khaas</span>
+    </h1>
+
+    <p class="hero-tagline">
+      Har dish mein chupi hai mehnat, mohabbat aur dadi amma ka secret recipe.
+      Experience the soul of Pakistani cuisine.
+    </p>
+
+    <div class="hero-actions">
+      <a href="/menu" class="btn btn-primary">🍽️ View Full Menu</a>
+      <a href="/cart" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);">🛒 Order Now</a>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ── STATS STRIP ── -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Happy<br>Customers Daily</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">20+</div>
+      <div class="stat-label">Authentic<br>Recipes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">18</div>
+      <div class="stat-label">Years of<br>Excellence</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Average<br>Rating</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FEATURED DISHES ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header text-center fade-in">
+      <div class="section-label">Our Specialties</div>
+      <h2 class="section-title">Zaiqa Ki Pehchaan</h2>
+      <p class="section-subtitle" style="margin: 0 auto;">
+        Woh dishes jo aap ko baar baar wapis laati hain. Made with love, served with pride.
+      </p>
+      <div class="divider" style="margin: 1.5rem auto;"></div>
+    </div>
+
+    <div class="featured-grid">
+      {% for item in featured %}
+      <div class="food-card fade-in delay-{{ loop.index }}">
+        <div class="food-card-image">
+          <img
+            src="{{ url_for('static', filename='images/' + (item['image'] or 'placeholder.jpg')) }}"
+            alt="{{ item['name'] }}"
+            class="food-img"
+            onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'><span>🍽️</span><p>Image coming soon</p></div>'"
+          />
+          <span class="card-badge">Featured</span>
+        </div>
+        <div class="food-card-body">
+          <div class="food-card-category">{{ item['category'] }}</div>
+          <h3 class="food-card-name">{{ item['name'] }}</h3>
+          <p class="food-card-desc">{{ item['description'] }}</p>
+          <div class="food-card-footer">
+            <div class="food-card-price">
+              Rs. {{ item['price']|int }} <span>/ serving</span>
+            </div>
+            <button
+              class="add-to-cart-btn"
+              data-product-id="{{ item['id'] }}"
+              onclick="addToCart({{ item['id'] }}, '{{ item['name'] }}')"
+            >
+              🛒 Add
+            </button>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <!-- If no items in DB yet -->
+      <div class="food-card fade-in">
+        <div class="food-card-image">
+          <div class="img-placeholder"><span>🍽️</span><p>Coming Soon</p></div>
+        </div>
+        <div class="food-card-body">
+          <div class="food-card-category">Main Course</div>
+          <h3 class="food-card-name">Chicken Biryani</h3>
+          <p class="food-card-desc">Makhsoos masalon se banai gayi dum biryani.</p>
+          <div class="food-card-footer">
+            <div class="food-card-price">Rs. 450 <span>/ serving</span></div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-4 fade-in">
+      <a href="/menu" class="btn btn-outline">View All Dishes →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY US SECTION ── -->
+<section class="section" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-header text-center fade-in">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">Hamara Farq</h2>
+      <div class="divider" style="margin: 1.5rem auto;"></div>
+    </div>
+
+    <div class="mission-grid">
+      <div class="mission-card fade-in delay-1">
+        <div class="mission-icon">🧑‍🍳</div>
+        <h3>Master Chefs</h3>
+        <p>Hamare bawarchi 20+ saal ke tajurbe waale hain jo har dish ko dil se tayyar karte hain.</p>
+      </div>
+      <div class="mission-card fade-in delay-2">
+        <div class="mission-icon">🌿</div>
+        <h3>Fresh Ingredients</h3>
+        <p>Roz subah taza sabziyan aur gosht aata hai. Koi bhi cheez ek din purani nahi hoti.</p>
+      </div>
+      <div class="mission-card fade-in delay-3">
+        <div class="mission-icon">🤌</div>
+        <h3>Authentic Recipes</h3>
+        <p>Dadi amma ke zamaane ke recipes jo 3 naslon se chali aa rahi hain. Original taste guaranteed.</p>
+      </div>
+      <div class="mission-card fade-in delay-4">
+        <div class="mission-icon">⚡</div>
+        <h3>Fast Delivery</h3>
+        <p>Order place karo aur 45 minute mein garam khana apke darwaze par. We Promise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA SECTION ── -->
+<section class="section" style="background: var(--accent); position: relative; overflow: hidden;">
+  <div style="position: absolute; inset: 0; background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"60\" height=\"60\" viewBox=\"0 0 60 60\"><circle cx=\"30\" cy=\"30\" r=\"1\" fill=\"rgba(255,255,255,0.08)\"/></svg>') repeat;"></div>
+  <div class="container text-center" style="position: relative; z-index: 1;">
+    <div class="fade-in">
+      <h2 class="section-title" style="color: #fff; font-size: 3rem;">Bhook Lagi Hai? 🍽️</h2>
+      <p style="color: rgba(255,255,255,0.85); font-size: 1.1rem; margin: 1rem auto 2.5rem; max-width: 480px;">
+        Abhi order karein aur ghar baithe enjoy karein Lahore ka asli Zaiqa!
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/menu" class="btn btn-white">🍴 Browse Menu</a>
+        <a href="/cart" class="btn btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.5);">🛒 Go to Cart</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand fade-in">
+        <div class="name">Zaiqa-e-Khaas</div>
+        <p>Lahore ki rooh, hamare khane mein. Har bite mein ek kahani, har dish mein ek yaadon ka safar.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#" title="Facebook">📘</a>
+          <a class="social-btn" href="#" title="Instagram">📷</a>
+          <a class="social-btn" href="#" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col fade-in delay-1">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/menu">Our Menu</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col fade-in delay-2">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="/menu">Main Course</a></li>
+          <li><a href="/menu">Starters</a></li>
+          <li><a href="/menu">Desserts</a></li>
+          <li><a href="/menu">Drinks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col fade-in delay-3">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">📍 Hyatabad, Peshawar</a></li>
+          <li><a href="#">📞 0316-1952191</a></li>
+          <li><a href="#">📧 muzammiltahirkhan@gmail.com</a></li>
+          <li><a href="#">⏰ 12pm – 12am Daily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Zaiqa-e-Khaas. All rights reserved.</span>
+      <span>Made with ❤️ in Peshawar</span>
+    </div>
+  </div>
+  
+  
+</footer>
+
+<elevenlabs-convai agent-id="agent_9301kmpzjnsgexwtwvh0z6kc0ch8"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+
+
+</body>
+</html>
